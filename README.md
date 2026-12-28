@@ -41,12 +41,14 @@ This release is unsigned. Windows may show an unknown-publisher warning. Check t
 
 ## Firefly TKL test
 
-Use **KeyGlow Studio 1.2.1 or later** on the PC with the keyboard attached. If you already have 1.2.0, open the gear icon, choose **Updates → Update and restart**. This check is built into the Windows app.
+Use **KeyGlow Studio 1.2.2 or later** on the PC with the keyboard attached. In 1.2.0 or 1.2.1, click the gear icon and choose **Updates → Update and restart**.
 
 1. Connect the Firefly directly by USB. Exit the Cosmic Byte lighting utility and other RGB controllers, including their tray icons.
-2. Open KeyGlow Studio and click the keyboard name at the top left, then **Keyboard setup → Scan again**. The CB-GK-18 can report the same name as the CB-GK-16, so both share a Firefly TKL entry.
-3. Choose **Check lighting** if shown. This reads firmware and brightness. It does not change the lights or write a profile. A reply confirms the lighting interface is responding. If brightness is zero, check the setting in the [official Firefly utility](https://www.thecosmicbyte.com/downloads/firefly-tkl/).
+2. Open KeyGlow Studio and click the keyboard name at the top left, then **Keyboard setup → Scan again**. If Windows reports a generic product name, KeyGlow checks for all five USB interfaces of the wired Firefly TKL. The CB-GK-18 and CB-GK-16 share an entry.
+3. Choose **Check lighting** beside **Firefly TKL**. This reads firmware and brightness without changing the lights. A reply from the secondary status interface (FF02) can show brightness even when profile editing is unavailable. If brightness is zero, check the setting in the [official Firefly utility](https://www.thecosmicbyte.com/downloads/firefly-tkl/).
 4. Open **USB details → Copy USB details**. Share that text along with the model number printed underneath the keyboard if you need help. The report includes interface numbers and the check result, if available. It excludes serial numbers, Windows paths and typed keys. Nothing is sent automatically.
+
+**Want to test a colour?** If the firmware and lighting interface pass the check, open **Edit profile** and follow the [saved profile instructions](#firefly-and-trinity-saved-profiles). Skip **Apply once** for a connection test. It replaces the keyboard’s Picture 1 settings.
 
 **No Check lighting button?** A possible match means Windows sees a USB device but KeyGlow cannot verify a single supported lighting interface. Do not apply a profile. If the board appears generic, compare the details before and after unplugging and reconnecting it. Scan again each time.
 
@@ -63,7 +65,7 @@ Use **KeyGlow Studio 1.2.1 or later** on the PC with the keyboard attached. If y
 | Firefly CB-GK-34, Trinity CB-GK-39 wireless and other variants | No verified direct support. Try a live connection only if it supports your exact model. |
 
 1. Check the model printed under your keyboard. Connect by USB, close other lighting software and save a copy of any existing design you want to keep using the manufacturer's app.
-2. Click the keyboard name and open **Keyboard setup → Scan again**. If **Edit profile** appears, check the model in the editor against the label. A generic name or multiple matching interfaces can prevent profile writes.
+2. Click the keyboard name and open **Keyboard setup → Scan again**. On a Firefly, choose **Check lighting** first. If **Edit profile** appears, check the model in the editor against the label. A partial USB match or multiple matching interfaces can prevent profile writes.
 3. Pick a brush colour and click individual keys. **Use editor colours** copies the main editor’s painted colours. Nothing is sent as you paint.
 4. Review the overwrite notice. Tick the confirmation box and select **Apply once**. This pauses live lighting and replaces the indicated profile on the keyboard. Do not unplug during the transfer. Scan again before another change.
 
