@@ -41,18 +41,34 @@ This release is unsigned. Windows may show an unknown-publisher warning. Check t
 
 ## Firefly TKL test
 
-Use **KeyGlow Studio 1.2.2 or later** on the PC with the keyboard attached. In 1.2.0 or 1.2.1, click the gear icon and choose **Updates → Update and restart**.
+Use **KeyGlow Studio 1.2.3 or later** on the PC with the keyboard attached. In an earlier 1.2 version, click the gear icon and choose **Updates → Update and restart**.
 
 1. Connect the Firefly directly by USB. Exit the Cosmic Byte lighting utility and other RGB controllers, including their tray icons.
 2. Open KeyGlow Studio and click the keyboard name at the top left, then **Keyboard setup → Scan again**. If Windows reports a generic product name, KeyGlow checks for all five USB interfaces of the wired Firefly TKL. The CB-GK-18 and CB-GK-16 share an entry.
-3. Choose **Check lighting** beside **Firefly TKL**. This reads firmware and brightness without changing the lights. A reply from the secondary status interface (FF02) can show brightness even when profile editing is unavailable. If brightness is zero, check the setting in the [official Firefly utility](https://www.thecosmicbyte.com/downloads/firefly-tkl/).
+3. Choose **Check lighting** beside **Firefly TKL**. KeyGlow reads the firmware version and brightness. On firmware 2.04 it also checks the effect and reads Picture 1 when the interface supports it. This step makes no changes. A reply through the secondary status interface (FF02) can show brightness even if the editing controls are unavailable.
 4. Open **USB details → Copy USB details**. Share that text along with the model number printed underneath the keyboard if you need help. The report includes interface numbers and the check result, if available. It excludes serial numbers, Windows paths and typed keys. Nothing is sent automatically.
 
-**Want to test a colour?** If the firmware and lighting interface pass the check, open **Edit profile** and follow the [saved profile instructions](#firefly-and-trinity-saved-profiles). Skip **Apply once** for a connection test. It replaces the keyboard’s Picture 1 settings.
+### Try a built-in effect on firmware 2.04
+
+**Experimental.** KeyGlow checks the USB layout and asks for the current lighting settings twice. Once both replies agree, you can try an effect that runs on the keyboard. This has been tested with simulated USB devices. Physical effect changes on 2.04 still need confirmation.
+
+1. Click **Keyboard effects** beside the Firefly after **Check lighting**. If you only want to check the connection, stop here.
+2. Choose **Wave** and **Colour cycle**, or **Reactive** to see a key light up when pressed. Set the brightness and speed. If Wave is already active, choose a different effect. Some modes use their own colours.
+3. Check the label on your keyboard, tick the confirmation box and click **Apply once**. This pauses live lighting and saves the effect on your keyboard. KeyGlow sends no picture data for this action.
+4. Look at the physical keys. If the effect is missing, copy **USB details** before rescanning. If KeyGlow could not confirm the result, check the keyboard before trying again.
+
+A built-in effect can work even when the per-key editor is locked. **Edit profile** requires two consistent reads of a recognisable, non-empty Picture 1. Applying a design in that editor replaces Picture 1. See the [saved profile instructions](#firefly-and-trinity-saved-profiles).
+
+<details>
+<summary>See the built-in effect controls</summary>
+
+![Firefly TKL keyboard effects in KeyGlow Studio, with simulated device data](effects.png)
+
+</details>
 
 **No Check lighting button?** A possible match means Windows sees a USB device but KeyGlow cannot verify a single supported lighting interface. Do not apply a profile. If the board appears generic, compare the details before and after unplugging and reconnecting it. Scan again each time.
 
-**Why can I see my typing but not RGB?** Windows key events drive the on-screen preview. Physical lighting requires a separate interface. The direct Firefly connection supports checking settings and experimental static colours. Live music sync and software-driven key reactions need a compatible streaming controller. The [CB-GK-18 hardware report](https://github.com/Varsity16/usb-hid-rgb-clock#limitations-and-warnings) describes colours surviving a power cycle, so KeyGlow avoids continuously rewriting them.
+**Why can I see my typing but not RGB?** Windows key events drive the on-screen preview. Physical lighting requires a separate interface. The direct connection can check settings, save compatible static colours and select built-in effects on eligible firmware. The built-in Reactive and Ripple effects run on the keyboard. Software-driven reactions and music sync need a compatible streaming controller. The [CB-GK-18 hardware report](https://github.com/Varsity16/usb-hid-rgb-clock#limitations-and-warnings) describes colours surviving a power cycle, so KeyGlow avoids continuously rewriting them.
 
 ## Firefly and Trinity saved profiles
 
@@ -60,7 +76,7 @@ Use **KeyGlow Studio 1.2.2 or later** on the PC with the keyboard attached. In 1
 
 | Model | Direct support in this release |
 | --- | --- |
-| Firefly CB-GK-16 and CB-GK-18 | Picture 1 on matching USB interfaces with a supported firmware response (1.04 or 2.02). Requires successful colour readback. |
+| Firefly CB-GK-16 and CB-GK-18 | Picture 1 on matching 1.04 or 2.02 firmware with colour readback. On 2.04, built-in effects and Picture 1 have separate checks. |
 | Trinity CB-GK-38 wired | Custom lighting profile on matching wired devices with a recognised 87-key matrix. |
 | Firefly CB-GK-34, Trinity CB-GK-39 wireless and other variants | No verified direct support. Try a live connection only if it supports your exact model. |
 
