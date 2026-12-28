@@ -4,13 +4,13 @@ Make keys light up when you press them, or let music drive the colours and brigh
 
 **[Download KeyGlow Studio for Windows 11 x64](https://github.com/azaanO9/KeyGlow-Studio/releases/latest/download/KeyGlow-Studio-Setup.exe)** · [Release notes and SHA-256](https://github.com/azaanO9/KeyGlow-Studio/releases/latest)
 
-**Using a Cosmic Byte Firefly CB-GK-18 or CB-GK-16?** [Run the Firefly check in KeyGlow Studio](#firefly-tkl-test).
+**Using a Cosmic Byte Firefly CB-GK-18 or CB-GK-16?** [Run the Firefly check](#firefly-tkl-test). Firmware 2.04 also has [Music cues](#firefly-music-cues).
 
 ## Finding a compatible connection
 
 Plug in the keyboard. In the Midnight Black editor, click the keyboard name at the top left and leave **Connection** on **Automatic**. KeyGlow checks for compatible devices while the tray is running, including after reconnecting. Open **Keyboard setup** to see which interfaces Windows can detect. Detection by itself does not guarantee that a keyboard accepts live colour updates. Start with **Automatic** for music and typing effects. If you have a Firefly or Trinity, also see [saved profiles](#firefly-and-trinity-saved-profiles).
 
-Per-key RGB means a keyboard can display individual colours. For music sync, the keyboard also needs a live lighting connection. Check [OpenRGB](https://openrgb.org/devices.html) and [SignalRGB](https://signalrgb.com/devices/) for your exact model.
+Per-key RGB means a keyboard can display individual colours. For continuous per-key music sync, the keyboard also needs a live lighting connection. Check [OpenRGB](https://openrgb.org/devices.html) and [SignalRGB](https://signalrgb.com/devices/) for your exact model.
 
 | Choose under **Connection** | How to connect |
 | --- | --- |
@@ -41,12 +41,31 @@ This release is unsigned. Windows may show an unknown-publisher warning. Check t
 
 ## Firefly TKL test
 
-Use **KeyGlow Studio 1.2.4 or later** on the PC with the keyboard attached. In an earlier 1.2 version, click the gear icon and choose **Updates → Update and restart**.
+Use **KeyGlow Studio 1.2.5 or later** on the PC with the keyboard attached. In an earlier 1.2 version, click the gear icon and choose **Updates → Update and restart**.
 
 1. Connect the Firefly directly by USB. Exit the Cosmic Byte lighting utility and other RGB controllers, including their tray icons.
 2. Open KeyGlow Studio and click the keyboard name at the top left, then **Keyboard setup → Scan again**. If Windows reports a generic product name, KeyGlow checks for all five USB interfaces of the wired Firefly TKL. The CB-GK-18 and CB-GK-16 share an entry.
 3. Choose **Check lighting** beside **Firefly TKL**. KeyGlow reads the firmware version and brightness. On firmware 2.04 it checks the active effect and looks for an editable per-key design in up to five User Define slots. This step makes no changes. A reply through the secondary status interface (FF02) can show brightness even if the editing controls are unavailable.
 4. Open **USB details → Copy USB details**. Share that text along with the model number printed underneath the keyboard if you need help. The report includes interface numbers and the check result, if available. It excludes serial numbers, Windows paths and typed keys. Nothing is sent automatically.
+
+### Firefly Music cues
+
+**Experimental on firmware 2.04.** Music cues listen to playback and switch between Wave and Swirl on occasional strong beats. KeyGlow chooses the speed from the spacing of recent beats and brightness from the music within your selected range. The keyboard keeps running the chosen effect between changes. The indicator in the app follows individual beats.
+
+1. Close other RGB apps. Open **Music sync** on a detected Firefly or go to **Keyboard setup → Check lighting → Music cues**. If another keyboard already has a live connection, use the second route.
+2. Choose **Spotify only** for the desktop Spotify app or **All media** for Windows playback. Play a song with a clear beat. The meter uses playback audio from the selected source and does not record the microphone.
+3. Choose a limit of 1, 3, 5 or 8 changes. Tick the box, click **Start music cues** and leave the setup window open. This pauses other KeyGlow lighting. KeyGlow waits for several distinct beats before the first change.
+4. Check the **Beats**, **Effect** and **Saved** counters. Once the countdown finishes, KeyGlow waits for another strong beat. The session ends when it reaches its save limit or four minutes, whichever comes first. Click **Stop** or close the setup window to end it early. The keyboard keeps the last effect.
+5. If the lights do not change, select **Done → USB details → Copy USB details** before scanning again. The result includes the source, beat count and confirmed changes. A silent meter means KeyGlow is waiting for playback.
+
+**Why do changes have a countdown?** The [CB-GK-18 hardware report](https://github.com/Varsity16/usb-hid-rgb-clock#limitations-and-warnings) found that lighting changes survived unplugging. Sending continuous updates could wear out onboard memory. KeyGlow spaces saves at least 15 seconds apart and allows up to ten per hour across effects, cues and per-key designs. The Wave and Swirl effects have been reported working on a CB-GK-18. The automatic cues were tested using synthetic playback and simulated USB.
+
+<details>
+<summary>See the Music cues panel</summary>
+
+![KeyGlow Studio Music cues with simulated audio and a Firefly TKL](music-cues.png)
+
+</details>
 
 ### Try a built-in effect on firmware 2.04
 
@@ -71,7 +90,7 @@ If all five are empty and you want per-key colours, use the [Cosmic Byte utility
 
 **No Check lighting button?** A possible match means Windows sees a USB device but KeyGlow cannot verify a single supported lighting interface. Do not apply a profile. If the board appears generic, compare the details before and after unplugging and reconnecting it. Scan again each time.
 
-**Why can I see my typing but not RGB?** Windows key events drive the on-screen preview. Physical lighting requires a separate interface. The direct connection can check settings, save compatible static colours and select built-in effects on eligible firmware. The built-in Reactive and Ripple effects run on the keyboard. Software-driven reactions and music sync need a compatible streaming controller. The [CB-GK-18 hardware report](https://github.com/Varsity16/usb-hid-rgb-clock#limitations-and-warnings) describes colours surviving a power cycle, so KeyGlow avoids continuously rewriting them.
+**Why can I see my typing but not RGB?** Windows key events drive the on-screen preview. Physical lighting requires a separate interface. The direct connection can check settings, save compatible static colours and select built-in effects on eligible firmware. The built-in Reactive and Ripple effects run on the keyboard. Software-driven reactions and continuous per-key music sync need a compatible streaming controller. The [CB-GK-18 hardware report](https://github.com/Varsity16/usb-hid-rgb-clock#limitations-and-warnings) describes colours surviving a power cycle, so KeyGlow avoids continuously rewriting them.
 
 ## Firefly and Trinity saved profiles
 
@@ -88,7 +107,7 @@ If all five are empty and you want per-key colours, use the [Cosmic Byte utility
 3. Pick a brush colour and click individual keys. **Use editor colours** copies the main editor’s painted colours. Nothing is sent as you paint.
 4. Review the overwrite notice. Tick the confirmation box and select **Apply once**. This pauses live lighting and replaces the indicated profile on the keyboard. Do not unplug during the transfer. Scan again before another change.
 
-KeyGlow limits saves to ten per hour, at least 15 seconds apart. The limit covers both built-in effects and per-key designs. If verification fails after a transfer begins, check the keyboard before attempting any more changes. The previous profile may already have changed.
+KeyGlow limits saves to ten per hour, at least 15 seconds apart. The limit covers built-in effects, music cues and per-key designs. If verification fails after a transfer begins, check the keyboard before attempting any more changes. The previous profile may already have changed.
 
 <details>
 <summary>See the 87-key editor</summary>
