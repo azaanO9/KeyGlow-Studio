@@ -41,23 +41,26 @@ This release is unsigned. Windows may show an unknown-publisher warning. Check t
 
 ## Firefly TKL test
 
-Use **KeyGlow Studio 1.2.3 or later** on the PC with the keyboard attached. In an earlier 1.2 version, click the gear icon and choose **Updates → Update and restart**.
+Use **KeyGlow Studio 1.2.4 or later** on the PC with the keyboard attached. In an earlier 1.2 version, click the gear icon and choose **Updates → Update and restart**.
 
 1. Connect the Firefly directly by USB. Exit the Cosmic Byte lighting utility and other RGB controllers, including their tray icons.
 2. Open KeyGlow Studio and click the keyboard name at the top left, then **Keyboard setup → Scan again**. If Windows reports a generic product name, KeyGlow checks for all five USB interfaces of the wired Firefly TKL. The CB-GK-18 and CB-GK-16 share an entry.
-3. Choose **Check lighting** beside **Firefly TKL**. KeyGlow reads the firmware version and brightness. On firmware 2.04 it also checks the effect and reads Picture 1 when the interface supports it. This step makes no changes. A reply through the secondary status interface (FF02) can show brightness even if the editing controls are unavailable.
+3. Choose **Check lighting** beside **Firefly TKL**. KeyGlow reads the firmware version and brightness. On firmware 2.04 it checks the active effect and looks for an editable per-key design in up to five User Define slots. This step makes no changes. A reply through the secondary status interface (FF02) can show brightness even if the editing controls are unavailable.
 4. Open **USB details → Copy USB details**. Share that text along with the model number printed underneath the keyboard if you need help. The report includes interface numbers and the check result, if available. It excludes serial numbers, Windows paths and typed keys. Nothing is sent automatically.
 
 ### Try a built-in effect on firmware 2.04
 
-**Experimental.** KeyGlow checks the USB layout and asks for the current lighting settings twice. Once both replies agree, you can try an effect that runs on the keyboard. This has been tested with simulated USB devices. Physical effect changes on 2.04 still need confirmation.
+**Experimental.** KeyGlow checks the USB layout and asks for the current lighting settings twice. Once both replies agree, you can try an effect that runs on the keyboard. Wave and Swirl have been reported working on a CB-GK-18 running firmware 2.04. Other effects, the automatic refresh and per-key saves still need physical verification.
 
 1. Click **Keyboard effects** beside the Firefly after **Check lighting**. If you only want to check the connection, stop here.
 2. Choose **Wave** and **Colour cycle**, or **Reactive** to see a key light up when pressed. Set the brightness and speed. If Wave is already active, choose a different effect. Some modes use their own colours.
 3. Check the label on your keyboard, tick the confirmation box and click **Apply once**. This pauses live lighting and saves the effect on your keyboard. KeyGlow sends no picture data for this action.
-4. Look at the physical keys. If the effect is missing, copy **USB details** before rescanning. If KeyGlow could not confirm the result, check the keyboard before trying again.
+4. After a confirmed save, KeyGlow checks the active effect again automatically. Leave **Keyboard effects** open, pick another effect, tick the box and click **Apply once** when the countdown ends. You only need to click **Check lighting** again if the refresh fails or the session expires. A countdown never saves changes on its own.
+5. Look at the physical keys. If an effect is missing, copy **USB details** before rescanning. If KeyGlow could not confirm the result, check the keyboard before trying again.
 
-A built-in effect can work even when the per-key editor is locked. **Edit profile** requires two consistent reads of a recognisable, non-empty Picture 1. Applying a design in that editor replaces Picture 1. See the [saved profile instructions](#firefly-and-trinity-saved-profiles).
+**If Picture 1 is empty**, KeyGlow checks Picture 5, then Pictures 2, 3 and 4. It stops at the first recognisable, non-empty design that reads back consistently. A failed transfer or unstable read stops the check. **Edit profile** names the exact picture that applying a new design would replace. Check the number before confirming. See the [saved profile instructions](#firefly-and-trinity-saved-profiles).
+
+If all five are empty and you want per-key colours, use the [Cosmic Byte utility](https://www.thecosmicbyte.com/downloads/firefly-tkl/) to light one key in a spare **User Define** slot and save it. Exit the utility completely, then run **Check lighting** again. A recognised layout is still required. You can keep using built-in effects independently.
 
 <details>
 <summary>See the built-in effect controls</summary>
@@ -76,7 +79,7 @@ A built-in effect can work even when the per-key editor is locked. **Edit profil
 
 | Model | Direct support in this release |
 | --- | --- |
-| Firefly CB-GK-16 and CB-GK-18 | Picture 1 on matching 1.04 or 2.02 firmware with colour readback. On 2.04, built-in effects and Picture 1 have separate checks. |
+| Firefly CB-GK-16 and CB-GK-18 | Picture 1 on matching 1.04 or 2.02 firmware with colour readback. On 2.04, built-in effects and per-key editing have separate checks. The editor can use a verified Picture 1–5. |
 | Trinity CB-GK-38 wired | Custom lighting profile on matching wired devices with a recognised 87-key matrix. |
 | Firefly CB-GK-34, Trinity CB-GK-39 wireless and other variants | No verified direct support. Try a live connection only if it supports your exact model. |
 
@@ -85,7 +88,7 @@ A built-in effect can work even when the per-key editor is locked. **Edit profil
 3. Pick a brush colour and click individual keys. **Use editor colours** copies the main editor’s painted colours. Nothing is sent as you paint.
 4. Review the overwrite notice. Tick the confirmation box and select **Apply once**. This pauses live lighting and replaces the indicated profile on the keyboard. Do not unplug during the transfer. Scan again before another change.
 
-KeyGlow limits attempts to ten per hour, at least 15 seconds apart. If verification fails after a transfer begins, check the keyboard before attempting any more changes. The previous profile may already have changed.
+KeyGlow limits saves to ten per hour, at least 15 seconds apart. The limit covers both built-in effects and per-key designs. If verification fails after a transfer begins, check the keyboard before attempting any more changes. The previous profile may already have changed.
 
 <details>
 <summary>See the 87-key editor</summary>
