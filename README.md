@@ -6,31 +6,31 @@ Make keys light up when you press them, or let music drive the colours and brigh
 
 ## Finding a compatible connection
 
-Open **Keyboard setup → Scan again**. KeyGlow lists keyboard interfaces that Windows can see. Detection by itself does not guarantee that a keyboard accepts live colour updates. Start with **Automatic** for music and typing effects. If you have a Firefly or Trinity, also see [saved profiles](#firefly-and-trinity-saved-profiles).
+Plug in the keyboard. In the Midnight Black editor, click the keyboard name at the top left and leave **Connection** on **Automatic**. KeyGlow checks for compatible devices while the tray is running, including after reconnecting. Open **Keyboard setup** to see which interfaces Windows can detect. Detection by itself does not guarantee that a keyboard accepts live colour updates. Start with **Automatic** for music and typing effects. If you have a Firefly or Trinity, also see [saved profiles](#firefly-and-trinity-saved-profiles).
 
 Per-key RGB means a keyboard can display individual colours. For music sync, the keyboard also needs a live lighting connection. Check [OpenRGB](https://openrgb.org/devices.html) and [SignalRGB](https://signalrgb.com/devices/) for your exact model.
 
-| Choose under **Keyboard** | How to connect |
+| Choose under **Connection** | How to connect |
 | --- | --- |
-| **Automatic** | Checks the Phantom TKL over USB, Windows Dynamic Lighting, then a running OpenRGB SDK server on this PC. You can select any connection manually. |
+| **Automatic** | Uses the first available connection in this order — Phantom TKL USB, active Windows Dynamic Lighting, a local OpenRGB SDK server, an active KeyGlow effect in SignalRGB, then Chroma for a detected Razer keyboard. A manual selection stays selected until you switch back. |
 | **Phantom TKL · USB** | Connect the Cosmic Byte Phantom TKL by USB. The manufacturer's software is only needed for its profile tools. |
 | **Windows Dynamic Lighting** | Check **Settings → Personalisation → Dynamic Lighting** in Windows. Enable Dynamic Lighting and allow foreground apps to control it. In KeyGlow select **Activate lighting** when offered. Keep the lighting window in focus while using this connection. |
 | **OpenRGB** | Install [OpenRGB](https://openrgb.org/), confirm it detects your keyboard and supports a live mode such as Direct. Start its [SDK server](https://openrgb.org/sdk.html) locally on port **6742**. Leave it running and select **OpenRGB** in KeyGlow. |
-| **SignalRGB** | Select **SignalRGB effect** during setup. Restart SignalRGB, choose **KeyGlow Studio** under Installed effects, then select SignalRGB in KeyGlow. Centre the keyboard in your layout. Set the effect’s keyboard layout, width, height and ISO option to match. The effect can also change other devices on the same canvas. |
-| **Razer Chroma** | Start Razer Synapse and the Razer Chroma App. Enable Chroma Apps and allow KeyGlow Studio, then select **Razer Chroma** in the editor. |
+| **SignalRGB** | Select **SignalRGB effect** during setup. Restart SignalRGB, choose **KeyGlow Studio** under Installed effects, then allow a few seconds for detection. Choose SignalRGB manually if the [active effect check](https://docs.signalrgb.com/developer/signalrgb-api/lighting/) is unavailable or needs [SignalRGB Pro](https://docs.signalrgb.com/developer/signalrgb-api/introduction/). Centre the keyboard in your layout. Set the effect’s keyboard layout, width, height and ISO option to match. The effect can also change other devices on the same canvas. |
+| **Razer Chroma** | Start Razer Synapse and the Razer Chroma App. Enable Chroma Apps and allow KeyGlow Studio, then connect your Razer keyboard. If its model is not recognised, select **Razer Chroma** in the editor. |
 
 **App linked** means SignalRGB or Chroma is accepting commands. Verify that the physical keyboard lights up. If SignalRGB does not show the effect, copy `KeyGlow-SignalRGB.html` from `%LOCALAPPDATA%\Programs\KeyGlow Studio` to `Documents\WhirlwindFX\Effects` and restart SignalRGB. [SignalRGB effect locations](https://docs.signalrgb.com/guides/installation-setup/file-locations/) · [Chroma SDK](https://assets.razerzone.com/dev_portal/REST/html/index.html)
 
-The live preview uses an 82-key layout. On compatible keyboards, KeyGlow maps individual physical keys and can drive additional navigation and number pad LEDs. Some layouts and lighting zones approximate the pattern. A fixed backlight or a keyboard that only changes colour through onboard shortcuts cannot display these effects. You can still use volume shortcuts.
+The live preview uses an 82-key layout. A mint dot beside the keyboard name means a lighting connection is active. Amber means it is waiting for a connection. Grey indicates preview mode. On compatible keyboards, KeyGlow maps individual physical keys and can drive additional navigation and number pad LEDs. Some layouts and lighting zones approximate the pattern. A fixed backlight or a keyboard that only changes colour through onboard shortcuts cannot display these effects. You can still use volume shortcuts.
 
 ## Install and test in a minute
 
 1. Download **KeyGlow-Studio-Setup.exe** using the link above. The installer includes the runtime. You do not need Node.js or a development environment.
 2. Open setup. Choose **Run at startup** if you want lighting to start automatically when you sign in. The desktop shortcut is optional.
 3. Click **Install**, then **Finish** with **Open KeyGlow Studio** checked. You can also open it from the Start menu.
-4. Select your connection under **Keyboard**. Check the status beside the dropdown. If lighting is paused, click **Start on keyboard**.
-5. For a quick test, turn **Spotify Auto** off, choose **White reactive**, then click **Start on keyboard**. Press a few keys. Each should briefly change colour and fade back.
-6. For music, choose **Music sync**, start playback and click **Start on keyboard** if shown. Try **Centre to edges** for beat ripples or **Audio Spectrum** for a frequency display.
+4. Click the keyboard name above the preview. Leave **Connection** on **Automatic**. A supported keyboard can start as soon as its connection is ready. If you see **Activate lighting**, use it and keep the Windows lighting window focused. Click the power icon beside **Music sync** to resume paused lighting.
+5. Open the speaker menu beside **Customise** and choose **All media**. Pause your audio, then press a few keys. Each key should change colour and fade back. Play a song or video to see Music sync start. Pause again and watch White reactive return.
+6. Click **Music sync** and choose a tile under **Music effects**. Try **Centre out** for beat ripples or **Spectrum** for a frequency display. Use the side arrows to browse all 13 effects.
 
 This release is unsigned. Windows may show an unknown-publisher warning. Check the download against the SHA-256 on the release page before running it. In PowerShell, from the download folder, run `Get-FileHash .\KeyGlow-Studio-Setup.exe -Algorithm SHA256`. If the values differ, do not run the file.
 
@@ -48,7 +48,7 @@ This release is unsigned. Windows may show an unknown-publisher warning. Check t
 | Firefly CB-GK-18 / CB-GK-34, Trinity CB-GK-39 wireless and other variants | No verified direct support. Try a live connection only if it supports your exact model. |
 
 1. Check the model printed under your keyboard. Connect by USB, close other lighting software and save a copy of any existing design you want to keep using the manufacturer's app.
-2. Open **Keyboard setup → Scan again**. If **Edit profile** appears, check the model in the editor against the label. If the name is generic or several interfaces match, KeyGlow skips the device.
+2. Click the keyboard name and open **Keyboard setup → Scan again**. If **Edit profile** appears, check the model in the editor against the label. If the name is generic or several interfaces match, KeyGlow skips the device.
 3. Pick a brush colour and click individual keys. **Use editor colours** copies the main editor’s painted colours. Nothing is sent as you paint.
 4. Review the overwrite notice. Tick the confirmation box and select **Apply once**. This pauses live lighting and replaces the indicated profile on the keyboard. Do not unplug during the transfer. Scan again before another change.
 
@@ -65,14 +65,25 @@ The profile support uses public community documentation for [Firefly lighting](h
 
 ## Choose how the lights react
 
-- **Spotify Auto** is on by default. It uses music sync for audio from the Spotify desktop app and switches to white reactive after about 1.6 seconds of silence. Podcasts and ads also count as playback. For the Spotify web player, games or other apps, turn Auto off and start **Music sync** manually.
+| Audio choice | What triggers Music sync |
+| --- | --- |
+| **All media** | Audible playback on your default Windows output. This includes browsers, video players, games, Spotify and system sounds. This is the default on a new installation. |
+| **Spotify only** | Only audio from the Spotify desktop app, including podcasts and ads. Other apps and the web player do not trigger it. |
+| **Manual** | You choose White reactive or Music sync yourself and start lighting when ready. |
+
+In either automatic mode the keyboard returns to White reactive after about 1.6 seconds of silence. If several apps use the same output, All media follows their combined audio. Existing installations keep the saved audio choice.
+
 - **White reactive** lets you change the background and pressed-key colours, brightness, hold time and fade. Switch **Key reactions** off for a steady light.
 - **Music sync** follows vocals and pitch by default. Start and peak brightness default to **50%** and **100%**. Adjust sensitivity, colour fade, beat intensity, light trail, palette, key reactions and what happens during silence.
-- **Customise** lets you edit either effect. With Auto on, the tabs choose which settings you are editing. Spotify decides which effect is playing. **Save as** keeps a named profile in this browser on this PC.
+- **Customise** lets you edit either effect. In an automatic mode, these tabs choose what you are editing. Playback decides which effect is running. **Save as** keeps a named profile in this browser on this PC.
 
-The 13 music effects are Centre to edges, Edges to centre, Left to right, Right to left, Audio Spectrum, Immersion, Beat Box, Waterfall, Aurora, Collision, Waveform, Wave and Per key.
+Open **Settings** (the gear in the top right) to select a saved profile, undo a change, open the per-key colour editor or check for updates. Press **Ctrl + Z** to undo a lighting edit. Click **Done** to collapse the customisation panel.
+
+The 13 music effects are Centre out, Centre in, Left to right, Right to left, Spectrum, Immersion, Beat Box, Waterfall, Aurora, Collision, Waveform, Wave and Per key.
 
 ## Volume and brightness
+
+The slider beside the sun adjusts the selected mode’s brightness. In **Music sync** it sets the peak, down to the start level. In **White reactive** it sets the background, up to the pressed-key level. Use **Customise** to change both limits.
 
 Without a supported dial, open **Shortcuts** and leave **Custom controls** enabled. Standard volume keys still work.
 
@@ -82,17 +93,25 @@ Without a supported dial, open **Shortcuts** and leave **Custom controls** enabl
 | Ctrl + Alt + 0 on the number row | Mute or unmute speakers |
 | Ctrl + Alt + Page Up or Page Down | Change background or peak brightness by five percentage points |
 
-With the supported Phantom TKL dial, open **Knob** to change the defaults. Turn for Windows volume, hold Shift while turning for brightness, or hold Ctrl while turning for Spotify volume. A single press plays or pauses, a double press skips forward and a triple press goes back. Alt + press mutes speakers. Ctrl + press toggles the default microphone. Select **Save controls** to apply changes.
+With the supported Phantom TKL dial, open **Shortcuts** or click the round dial in the preview to change the defaults. Turn for Windows volume, hold Shift while turning for brightness, or hold Ctrl while turning for Spotify volume. A single press plays or pauses, a double press skips forward and a triple press goes back. Alt + press mutes speakers. Ctrl + press toggles the default microphone. Select **Save controls** to apply changes.
+
+## One-click updates
+
+**Coming from 1.0 or 1.1?** Exit the app from the tray and install 1.2 or later once using the download link above. Those earlier versions do not have an update checker.
+
+The installed app checks GitHub a few seconds after starting and every six hours while running. You can also click **Settings → Updates** in the editor or **Check for updates** in the tray. Choose **Later** to defer a prompt for a day.
+
+When an update appears, click **Update and restart** once. KeyGlow verifies signed release information and the installer’s size and SHA-256 before starting setup. Lighting pauses while setup runs. The tray starts again and the open editor refreshes. Saved profiles, audio choice and the startup preference stay in place. Windows security prompts may still appear. If the app cannot verify a download, it keeps the current version.
 
 ## Startup and troubleshooting
 
 - **Close the editor** to leave the controller running. Right-click the KeyGlow Studio tray icon to open the editor, change **Run at startup**, pause lighting or exit. Windows Dynamic Lighting still needs its foreground lighting window.
 - **No lights?** Make sure the keyboard status shows a connection. Close competing RGB controllers, keeping your selected lighting app running. Open **Keyboard setup** for any reason OpenRGB skipped a device. Check that lighting is running and brightness is above zero.
-- **Quiet or missed beats?** Check your default Windows playback device, especially after connecting headphones. Try raising **Sensitivity**. For system audio, turn off Spotify Auto and start Music sync.
+- **Quiet or missed beats?** Check your default Windows playback device, especially after connecting headphones. Try raising **Sensitivity**. For system audio, choose **All media**.
 - **Shortcut unavailable?** Another app may already use it. Open **Shortcuts** to check for conflicts. Turn off **Custom controls** and save to release KeyGlow's bindings.
 - **Update or uninstall** by first exiting from the tray and closing any companion panel. Run the new installer to update, or go to **Settings → Apps → Installed apps → KeyGlow Studio → Uninstall**. Local preferences and saved designs may remain.
 
-Audio analysis and key-state checks happen locally. KeyGlow does not save audio or typed text. The editor communicates with a local controller at `127.0.0.1:47321`.
+Audio analysis and key-state checks happen locally. KeyGlow does not save audio or typed text. Update checks contact GitHub for release files. Keyboard detection runs locally. The editor communicates with a local controller at `127.0.0.1:47321`.
 
 ---
 
