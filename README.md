@@ -4,6 +4,8 @@ Make keys light up when you press them, or let music drive the colours and brigh
 
 **[Download KeyGlow Studio for Windows 11 x64](https://github.com/azaanO9/KeyGlow-Studio/releases/latest/download/KeyGlow-Studio-Setup.exe)** · [Release notes and SHA-256](https://github.com/azaanO9/KeyGlow-Studio/releases/latest)
 
+**Using a Cosmic Byte Firefly CB-GK-18 or CB-GK-16?** [Run the Firefly check in KeyGlow Studio](#firefly-tkl-test).
+
 ## Finding a compatible connection
 
 Plug in the keyboard. In the Midnight Black editor, click the keyboard name at the top left and leave **Connection** on **Automatic**. KeyGlow checks for compatible devices while the tray is running, including after reconnecting. Open **Keyboard setup** to see which interfaces Windows can detect. Detection by itself does not guarantee that a keyboard accepts live colour updates. Start with **Automatic** for music and typing effects. If you have a Firefly or Trinity, also see [saved profiles](#firefly-and-trinity-saved-profiles).
@@ -21,7 +23,7 @@ Per-key RGB means a keyboard can display individual colours. For music sync, the
 
 **App linked** means SignalRGB or Chroma is accepting commands. Verify that the physical keyboard lights up. If SignalRGB does not show the effect, copy `KeyGlow-SignalRGB.html` from `%LOCALAPPDATA%\Programs\KeyGlow Studio` to `Documents\WhirlwindFX\Effects` and restart SignalRGB. [SignalRGB effect locations](https://docs.signalrgb.com/guides/installation-setup/file-locations/) · [Chroma SDK](https://assets.razerzone.com/dev_portal/REST/html/index.html)
 
-The live preview uses an 82-key layout. A mint dot beside the keyboard name means a lighting connection is active. Amber means it is waiting for a connection. Grey indicates preview mode. On compatible keyboards, KeyGlow maps individual physical keys and can drive additional navigation and number pad LEDs. Some layouts and lighting zones approximate the pattern. A fixed backlight or a keyboard that only changes colour through onboard shortcuts cannot display these effects. You can still use volume shortcuts.
+The live preview uses an 82-key layout. A mint dot beside the keyboard name means a lighting connection is active. Blue means USB detected with no active live lighting connection. Amber means KeyGlow is looking for live RGB. Grey indicates preview mode. On compatible keyboards, KeyGlow maps individual physical keys and can drive additional navigation and number pad LEDs. Some layouts and lighting zones approximate the pattern. A fixed backlight or a keyboard that only changes colour through onboard shortcuts cannot display these effects. You can still use volume shortcuts.
 
 ## Install and test in a minute
 
@@ -37,18 +39,31 @@ This release is unsigned. Windows may show an unknown-publisher warning. Check t
 ![KeyGlow Studio showing the Aurora effect, an RGB keyboard and music controls](editor.png)
 *The editor with simulated music and keyboard data.*
 
+## Firefly TKL test
+
+Use **KeyGlow Studio 1.2.1 or later** on the PC with the keyboard attached. If you already have 1.2.0, open the gear icon, choose **Updates → Update and restart**. This check is built into the Windows app.
+
+1. Connect the Firefly directly by USB. Exit the Cosmic Byte lighting utility and other RGB controllers, including their tray icons.
+2. Open KeyGlow Studio and click the keyboard name at the top left, then **Keyboard setup → Scan again**. The CB-GK-18 can report the same name as the CB-GK-16, so both share a Firefly TKL entry.
+3. Choose **Check lighting** if shown. This reads firmware and brightness. It does not change the lights or write a profile. A reply confirms the lighting interface is responding. If brightness is zero, check the setting in the [official Firefly utility](https://www.thecosmicbyte.com/downloads/firefly-tkl/).
+4. Open **USB details → Copy USB details**. Share that text along with the model number printed underneath the keyboard if you need help. The report includes interface numbers and the check result, if available. It excludes serial numbers, Windows paths and typed keys. Nothing is sent automatically.
+
+**No Check lighting button?** A possible match means Windows sees a USB device but KeyGlow cannot verify a single supported lighting interface. Do not apply a profile. If the board appears generic, compare the details before and after unplugging and reconnecting it. Scan again each time.
+
+**Why can I see my typing but not RGB?** Windows key events drive the on-screen preview. Physical lighting requires a separate interface. The direct Firefly connection supports checking settings and experimental static colours. Live music sync and software-driven key reactions need a compatible streaming controller. The [CB-GK-18 hardware report](https://github.com/Varsity16/usb-hid-rgb-clock#limitations-and-warnings) describes colours surviving a power cycle, so KeyGlow avoids continuously rewriting them.
+
 ## Firefly and Trinity saved profiles
 
 **Experimental, tested with simulated USB devices only.** These profiles let you paint an 87-key design and apply it once on compatible wired revisions. They cannot drive music sync or reactive typing directly. The commands save settings to onboard memory, which is unsuitable for constant animation updates.
 
 | Model | Direct support in this release |
 | --- | --- |
-| Firefly CB-GK-16 | Picture 1 on matching USB interfaces with a supported firmware response (1.04 or 2.02). Requires successful colour readback. |
+| Firefly CB-GK-16 and CB-GK-18 | Picture 1 on matching USB interfaces with a supported firmware response (1.04 or 2.02). Requires successful colour readback. |
 | Trinity CB-GK-38 wired | Custom lighting profile on matching wired devices with a recognised 87-key matrix. |
-| Firefly CB-GK-18 / CB-GK-34, Trinity CB-GK-39 wireless and other variants | No verified direct support. Try a live connection only if it supports your exact model. |
+| Firefly CB-GK-34, Trinity CB-GK-39 wireless and other variants | No verified direct support. Try a live connection only if it supports your exact model. |
 
 1. Check the model printed under your keyboard. Connect by USB, close other lighting software and save a copy of any existing design you want to keep using the manufacturer's app.
-2. Click the keyboard name and open **Keyboard setup → Scan again**. If **Edit profile** appears, check the model in the editor against the label. If the name is generic or several interfaces match, KeyGlow skips the device.
+2. Click the keyboard name and open **Keyboard setup → Scan again**. If **Edit profile** appears, check the model in the editor against the label. A generic name or multiple matching interfaces can prevent profile writes.
 3. Pick a brush colour and click individual keys. **Use editor colours** copies the main editor’s painted colours. Nothing is sent as you paint.
 4. Review the overwrite notice. Tick the confirmation box and select **Apply once**. This pauses live lighting and replaces the indicated profile on the keyboard. Do not unplug during the transfer. Scan again before another change.
 
@@ -58,6 +73,8 @@ KeyGlow limits attempts to ten per hour, at least 15 seconds apart. If verificat
 <summary>See the 87-key editor</summary>
 
 ![KeyGlow onboard profile editor with simulated Firefly data](profile-editor.png)
+
+*Example with simulated firmware and brightness readings.*
 
 </details>
 
